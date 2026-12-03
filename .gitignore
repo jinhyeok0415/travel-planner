@@ -1,0 +1,10 @@
+target/
+bin/
+*.class
+.classpath
+.project
+.settings/
+.vscode/
+.idea/
+*.iml
+src/main/resources/config.properties

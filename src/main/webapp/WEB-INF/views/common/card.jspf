@@ -1,0 +1,22 @@
+<%-- 관광지 카드 1장. 사용: 상위에서 var="p" 로 Place 를 넘긴다. --%>
+<div class="col">
+  <article class="place-card">
+    <a class="place-media" tabindex="-1" aria-hidden="true" href="<c:url value='/place'><c:param name='id' value='${p.contentId}'/></c:url>">
+      <c:choose>
+        <c:when test="${not empty p.firstImage}"><img src="${p.firstImage}" alt="" loading="lazy"></c:when>
+        <c:otherwise><span class="place-ph"><i class="bi bi-image"></i></span></c:otherwise>
+      </c:choose>
+    </a>
+    <form class="fav-form" method="post" action="<c:url value='/favorite'/>">
+      <input type="hidden" name="id" value="${p.contentId}">
+      <input type="hidden" name="back" value="${backPath}">
+      <button class="fav-btn ${p.favorite ? 'on' : ''}" title="${p.favorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}" aria-label="즐겨찾기"><i class="bi ${p.favorite ? 'bi-star-fill' : 'bi-star'}"></i></button>
+    </form>
+    <div class="place-body">
+      <div class="place-meta"><c:out value="${p.areaName}"/> · <c:out value="${p.typeName}"/></div>
+      <h3 class="place-title"><a href="<c:url value='/place'><c:param name='id' value='${p.contentId}'/></c:url>"><c:out value="${p.title}"/></a></h3>
+      <div class="place-addr"><c:out value="${p.addr1}"/></div>
+      <div class="place-foot"><i class="bi bi-eye-fill"></i>${p.viewCount}<c:if test="${p.score > 0}"><span>· 추천 점수 ${p.score}</span></c:if></div>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,22 @@
+# 이 파일을 복사해 config.properties 로 만든 뒤 값을 채운다. (config.properties 는 git 에 올리지 않는다)
+
+# MySQL
+db.url=jdbc:mysql://localhost:3306/travel_planner?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+db.user=root
+db.password=여기에_DB_비밀번호
+
+# 한국관광공사 TourAPI (공공데이터포털 data.go.kr 에서 발급)
+# Encoding/Decoding 어느 키를 넣어도 동작한다.
+tour.api.key=여기에_API_키
+# 국문 관광정보 서비스 기본 URL (서비스 버전이 바뀌면 이 값만 수정)
+tour.api.base=https://apis.data.go.kr/B551011/KorService2
+
+# 서버 시작 시 전 지역 자동 수집 (기본 꺼짐). 이미 수집한 데이터는 DB 에 남아 재시작해도 그대로 쓰인다.
+# true 로 바꾸면 시작할 때마다 API 를 수백 번 호출하므로 일일 요청 한도를 소진할 수 있다.
+collect.onstart=false
+# 수집할 콘텐츠 유형 코드(쉼표 구분): 12 관광지, 14 문화시설, 28 레포츠, 32 숙박, 38 쇼핑, 39 음식점
+collect.types=12,14,28,32,38,39
+# 한 번에 받아오는 개수 (1~200)
+collect.rows=100
+# 지역·유형 1건당 최대 수집 개수 (이 값까지 페이지를 넘기며 수집)
+collect.max=1000
